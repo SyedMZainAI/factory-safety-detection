@@ -1,0 +1,48 @@
+name: train
+
+# Trains YOLOv8n on the synthetic factory dataset (CPU runner) and commits the
+# weights back to models/. Run it from the Actions tab -> "train" -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      epochs:
+        description: "epochs"
+        default: "40"
+      train_images:
+        description: "number of synthetic training images"
+        default: "900"
+      hours:
+        description: "max training hours (time budget)"
+        default: "1.6"
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (CPU torch)
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-train.txt
+      - name: Generate custom dataset
+        run: python dataset/generate.py --out data/synthetic --train ${{ inputs.train_images }} --val 150 --seed 0
+      - name: Train + export
+        run: python train.py --data data/synthetic/data.yaml --epochs ${{ inputs.epochs }} --hours ${{ inputs.hours }} --batch 16
+      - name: Commit weights
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/
+          git commit -m "Add trained YOLOv8n weights (synthetic dataset) [skip ci]" || echo "nothing to commit"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: training-run
+          path: runs/factory_safety

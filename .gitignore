@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+data/
+runs/
+output/
+yolov8n.pt
+.DS_Store
+.idea/
+.vscode/

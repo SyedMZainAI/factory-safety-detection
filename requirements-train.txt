@@ -1,0 +1,5 @@
+ultralytics>=8.3
+onnx>=1.15
+onnxslim
+opencv-python-headless>=4.8
+numpy>=1.24
