@@ -1,0 +1,16 @@
+{
+  "mAP50": 0.993,
+  "mAP50-95": 0.934,
+  "precision": 0.991,
+  "recall": 0.986,
+  "per_class_mAP50-95": {
+    "person": 0.954,
+    "helmet": 0.891,
+    "head": 0.877,
+    "vest": 0.958,
+    "garment": 1.0,
+    "ruler": 0.925
+  },
+  "epochs": 40,
+  "imgsz": 640
+}
