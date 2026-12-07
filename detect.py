@@ -76,7 +76,7 @@ def main() -> None:
         if not ok:
             break
         t0 = time.perf_counter()
-        res = analyse(frame, det(frame), rules)
+        res = analyse(frame, det(frame), rules, zones=log.zones_for_next_frame())
         for e in log.update(res):
             print(f"[{e.time_s:7.2f}s] {e.kind:<16} {e.track:<10} {e.detail}")
         times = (times + [time.perf_counter() - t0])[-30:]

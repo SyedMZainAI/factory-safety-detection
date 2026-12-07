@@ -13,7 +13,9 @@ YOLOv8 system that detects garment sizing and flags PPE and process violations o
 > It works on the included sample scenes. For real cameras, train on real footage with the same
 > class names; the pipeline, rules and app stay the same (see [Train on real data](#train-on-real-data)).
 
-<!-- DEMO -->
+![Demo](docs/demo.gif)
+
+▶️ [Full-quality demo video (MP4)](docs/demo.mp4) · 🖼️ [Floor screenshot](docs/screenshot_floor.png) · 🖼️ [QC table screenshot](docs/screenshot_qc_table.png)
 
 ## What it does
 
@@ -28,15 +30,28 @@ YOLOv8 system that detects garment sizing and flags PPE and process violations o
 
 ## Results
 
-<!-- METRICS -->
+**Detector:** YOLOv8n, 640 px, trained for 17 epochs (1-hour CPU budget on a free GitHub runner) on 900 synthetic images (validation: 150 images, 882 objects).
 
-Rule logic measured against ground truth (`tests/` + `dataset/generate.py`):
+Overall: **mAP50 0.993 · mAP50-95 0.934** · precision 0.991 · recall 0.986
 
-| Rule | Accuracy |
+| Class | person | helmet | head (no helmet) | vest | garment | ruler |
+|---|---|---|---|---|---|---|
+| mAP50-95 | 0.954 | 0.891 | 0.877 | 0.958 | 1.000 | 0.925 |
+
+The training curves are in [`models/results.png`](models/results.png).
+
+**End-to-end, with the trained model**, on 150 new scenes it never saw:
+
+| Check | Result |
 |---|---|
-| PPE matching (helmet + vest per worker) | 597 / 599 workers |
-| Restricted-zone decision (worker in / out) | 578 / 599 (96%) |
-| Garment size class from ruler measurement | 108 / 111 (97%) |
+| Workers detected | 293 / 299 (98%) |
+| PPE status correct (helmet + vest) | 277 / 293 (94.5%) |
+| Restricted-zone decision correct | 291 / 293 (99%) |
+| Garment size class correct (S/M/L/XL) | 65 / 72 (90%) |
+
+Most remaining PPE errors happen when workers heavily overlap: a vest worn by someone standing behind
+can be credited to the worker in front. Speed is about **7–10 FPS** on a 2-core cloud CPU (ONNX Runtime) and
+faster on a normal laptop or GPU.
 
 ## Quick start
 

@@ -60,7 +60,7 @@ def main() -> None:
         "precision": round(float(metrics.box.mp), 3),
         "recall": round(float(metrics.box.mr), 3),
         "per_class_mAP50-95": per_class,
-        "epochs": a.epochs,
+        "epochs": int(model.trainer.epoch) + 1,  # actual (a time budget can stop early)
         "imgsz": a.imgsz,
     }
     (out / "metrics.json").write_text(json.dumps(summary, indent=2))

@@ -11,6 +11,9 @@
     "garment": 1.0,
     "ruler": 0.925
   },
-  "epochs": 40,
-  "imgsz": 640
+  "epochs": 17,
+  "imgsz": 640,
+  "time_budget_hours": 1.0,
+  "train_images": 900,
+  "val_images": 150
 }

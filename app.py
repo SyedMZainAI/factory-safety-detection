@@ -186,7 +186,7 @@ def _frames(sid):
                 break
             with _det_lock:
                 dets = detector()(frame)
-            res = analyse(frame, dets, rules)
+            res = analyse(frame, dets, rules, zones=log.zones_for_next_frame())
             new = log.update(res)
             times.append(time.perf_counter() - t0)
             times = times[-20:]

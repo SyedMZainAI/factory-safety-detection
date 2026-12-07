@@ -286,14 +286,16 @@ def measure_garment(img: np.ndarray, box, ppc: float) -> tuple[float, float] | N
 
 
 # ---------------------------------------------------------------- main entry
-def analyse(img: np.ndarray, dets: list[Detection], rules: Rules) -> FrameResult:
+def analyse(img: np.ndarray, dets: list[Detection], rules: Rules, zones: list | None = None) -> FrameResult:
+    """zones: pass previously detected zones to skip zone detection (static cameras)."""
     dets = [d for d in dets if d.conf >= rules.conf]
     by = {k: [d for d in dets if d.cls == k] for k in ("person", "helmet", "head", "vest", "garment", "ruler")}
 
     persons = match_ppe(by["person"], by["helmet"], by["head"], by["vest"])
 
-    zones = []
-    if rules.zone_check:
+    if not rules.zone_check:
+        zones = []
+    elif zones is None:
         # only blank out yellow-ish gear; tape behind a worker's legs must stay visible
         exclude = [d.box for d in dets if d.cls in ("helmet", "vest", "garment", "ruler")]
         zones = [z.tolist() for z in detect_hazard_zones(img, exclude)] + list(rules.extra_zones)
