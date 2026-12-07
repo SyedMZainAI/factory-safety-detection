@@ -33,14 +33,19 @@ def main() -> None:
 
     model = YOLO(a.model)
     kw = dict(data=a.data, epochs=a.epochs, imgsz=a.imgsz, batch=a.batch, device=a.device,
-              project="runs", name="factory_safety", exist_ok=True, patience=15, plots=True,
+              project=str(Path("runs").resolve()), name="factory_safety", exist_ok=True, patience=15, plots=True,
               # synthetic scenes are side-view CCTV: no vertical flips, mild HSV so hi-vis colours stay hi-vis
               flipud=0.0, fliplr=0.5, hsv_h=0.01, hsv_s=0.5, hsv_v=0.35, mosaic=1.0, close_mosaic=5)
     if a.hours:
         kw["time"] = a.hours
     model.train(**kw)
 
-    best = Path("runs/factory_safety/weights/best.pt")
+    # newer Ultralytics versions may nest the run directory; ask the trainer where it saved
+    save_dir = Path(model.trainer.save_dir)
+    best = Path(model.trainer.best)
+    if not best.exists():
+        best = next(Path("runs").rglob("best.pt"))
+        save_dir = best.parent.parent
     out = Path(a.out)
     out.mkdir(exist_ok=True)
     shutil.copy(best, out / "factory_safety.pt")
@@ -64,7 +69,7 @@ def main() -> None:
     onnx_path = trained.export(format="onnx", imgsz=a.imgsz, opset=12, simplify=True, dynamic=False)
     shutil.copy(onnx_path, out / "factory_safety.onnx")
     for name in ("results.png", "confusion_matrix_normalized.png", "val_batch0_pred.jpg"):
-        p = Path("runs/factory_safety") / name
+        p = save_dir / name
         if p.exists():
             shutil.copy(p, out / name)
     print("saved to", out.resolve())

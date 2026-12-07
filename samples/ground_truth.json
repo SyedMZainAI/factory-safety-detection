@@ -1,0 +1,77 @@
+{
+  "floor_01.jpg": [
+    {
+      "helmet": true,
+      "vest": true,
+      "cls": "person"
+    },
+    {
+      "helmet": false,
+      "vest": true,
+      "cls": "person"
+    },
+    {
+      "helmet": true,
+      "vest": true,
+      "cls": "person"
+    }
+  ],
+  "floor_02.jpg": [
+    {
+      "helmet": false,
+      "vest": false,
+      "cls": "person"
+    },
+    {
+      "helmet": false,
+      "vest": true,
+      "cls": "person"
+    }
+  ],
+  "floor_03.jpg": [
+    {
+      "helmet": false,
+      "vest": true,
+      "cls": "person"
+    },
+    {
+      "helmet": false,
+      "vest": false,
+      "cls": "person"
+    }
+  ],
+  "floor_04.jpg": [
+    {
+      "helmet": false,
+      "vest": true,
+      "cls": "person"
+    },
+    {
+      "helmet": true,
+      "vest": true,
+      "cls": "person"
+    }
+  ],
+  "table_01.jpg": [
+    {
+      "chest_cm": 51.4,
+      "size": "M"
+    },
+    {
+      "chest_cm": 51.5,
+      "size": "M"
+    }
+  ],
+  "table_02.jpg": [
+    {
+      "chest_cm": 55.6,
+      "size": "L"
+    }
+  ],
+  "table_03.jpg": [
+    {
+      "chest_cm": 59.8,
+      "size": "XL"
+    }
+  ]
+}
